@@ -72,3 +72,14 @@ void moveEnemies(Game *g) {
 }
 
 int enemiesAlive(Game *g) { int i, c = 0; for (i = 0; i < g->nE; i++) c += g->enemies[i].alive; return c; }
+
+void tick(Game *g, int n, float hpMult) {
+    int i;
+    if (g->qi < g->qn && n % 2 == 0) spawnEnemy(g, g->queue[g->qi++], hpMult);
+    moveEnemies(g);
+    for (i = 0; i < g->nT; i++) {
+        Tower *t = &g->towers[i];
+        if (t->cooldown > 0) t->cooldown--;
+        if (t->cooldown == 0) towerFire(g, t);
+    }
+}

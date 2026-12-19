@@ -23,3 +23,19 @@ typedef struct { Pt path[MAXP]; int pathLen; Tower towers[MAXT]; int nT; Enemy e
     e->type = t; e->maxhp = e->hp = HP[t] * hpMult * g->diffHP; e->speed = SP[t];
     e->reward = RW[t]; e->dmg = DM[t]; e->pos = 0; e->alive = 1; e->slowTimer = 0; e->slowF = 1.0f;
 }
+
+static float dist(Pt a, Pt b) { return sqrtf((float)((a.x-b.x)*(a.x-b.x) + (a.y-b.y)*(a.y-b.y))); }
+static Pt where(Game *g, Enemy *e) { return g->path[(int)e->pos]; }
+
+Enemy *pickTarget(Game *g, Tower *t) {
+    Enemy *best = NULL; Pt tp = {t->x, t->y}; int i;
+    for (i = 0; i < g->nE; i++) {
+        Enemy *e = &g->enemies[i];
+        if (!e->alive || dist(tp, where(g, e)) > t->range) continue;
+        if (!best || (t->mode == T_FIRST   && e->pos > best->pos) ||
+                     (t->mode == T_STRONG  && e->hp  > best->hp) ||
+                     (t->mode == T_NEAREST && dist(tp, where(g, e)) < dist(tp, where(g, best))))
+            best = e;
+    }
+    return best;
+}

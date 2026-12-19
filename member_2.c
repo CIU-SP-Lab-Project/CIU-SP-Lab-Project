@@ -59,3 +59,16 @@ void towerFire(Game *g, Tower *t) {
         hitEnemy(g, e, t->damage);
     }
 }
+
+void moveEnemies(Game *g) {
+    int i;
+    for (i = 0; i < g->nE; i++) {
+        Enemy *e = &g->enemies[i];
+        if (!e->alive) continue;
+        e->pos += e->speed * (e->slowTimer > 0 ? e->slowF : 1.0f);
+        if (e->slowTimer > 0) e->slowTimer--;
+        if (e->pos >= g->pathLen - 1) { e->alive = 0; g->baseHP -= e->dmg; }
+    }
+}
+
+int enemiesAlive(Game *g) { int i, c = 0; for (i = 0; i < g->nE; i++) c += g->enemies[i].alive; return c; }

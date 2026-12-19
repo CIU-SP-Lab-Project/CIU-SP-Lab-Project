@@ -1,0 +1,17 @@
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#define MAXP 100
+#define MAXT 50
+#define MAXE 64
+
+typedef enum { ARROW, CANNON, FROST } TowerType;
+typedef enum { RUNNER, SOLDIER, TANK } EnemyType;
+typedef enum { T_FIRST, T_STRONG, T_NEAREST } TargetMode;
+typedef union { float splash; float slow; } Effect;
+typedef struct { int x, y; } Pt;
+typedef struct { TowerType type; int x, y, level; float range; int damage, reload, cooldown, invested;
+                 TargetMode mode; Effect fx; } Tower;
+typedef struct { EnemyType type; float hp, maxhp, speed, pos, slowF; int reward, dmg, alive, slowTimer; } Enemy;
+typedef struct { Pt path[MAXP]; int pathLen; Tower towers[MAXT]; int nT; Enemy enemies[MAXE]; int nE;
+                 EnemyType queue[MAXE]; int qn, qi; int gold, baseHP, score, kills; float diffHP; } Game;

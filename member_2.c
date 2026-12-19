@@ -15,3 +15,11 @@ typedef struct { TowerType type; int x, y, level; float range; int damage, reloa
 typedef struct { EnemyType type; float hp, maxhp, speed, pos, slowF; int reward, dmg, alive, slowTimer; } Enemy;
 typedef struct { Pt path[MAXP]; int pathLen; Tower towers[MAXT]; int nT; Enemy enemies[MAXE]; int nE;
                  EnemyType queue[MAXE]; int qn, qi; int gold, baseHP, score, kills; float diffHP; } Game;
+
+                 void spawnEnemy(Game *g, EnemyType t, float hpMult) {
+    static const float HP[] = {20, 50, 150}, SP[] = {1.0f, 0.5f, 0.25f};
+    static const int RW[] = {10, 20, 40}, DM[] = {1, 2, 5};
+    Enemy *e = &g->enemies[g->nE++];
+    e->type = t; e->maxhp = e->hp = HP[t] * hpMult * g->diffHP; e->speed = SP[t];
+    e->reward = RW[t]; e->dmg = DM[t]; e->pos = 0; e->alive = 1; e->slowTimer = 0; e->slowF = 1.0f;
+}

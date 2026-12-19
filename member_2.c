@@ -39,3 +39,23 @@ Enemy *pickTarget(Game *g, Tower *t) {
     }
     return best;
 }
+static void hitEnemy(Game *g, Enemy *e, int dmg) {
+    e->hp -= dmg;
+    if (e->hp <= 0 && e->alive) { e->alive = 0; g->gold += e->reward; g->kills++; g->score += 10; }
+}
+
+
+void towerFire(Game *g, Tower *t) {
+    Enemy *e = pickTarget(g, t); int i;
+    if (!e) return;
+    t->cooldown = t->reload;
+    if (t->type == CANNON) {
+        Pt c = where(g, e);
+        for (i = 0; i < g->nE; i++)
+            if (g->enemies[i].alive && dist(c, where(g, &g->enemies[i])) <= t->fx.splash)
+                hitEnemy(g, &g->enemies[i], t->damage);
+    } else {
+        if (t->type == FROST) { e->slowF = t->fx.slow; e->slowTimer = 3; }
+        hitEnemy(g, e, t->damage);
+    }
+}

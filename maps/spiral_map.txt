@@ -1,0 +1,12 @@
+; Custom Map 2: Twin Spiral (spiral inward to center base)
+; Legend: E=Entry, B=Base, ==Path, .=Buildable, ^=Obstacle
+E========.
+........=.
+.======.=.
+.=....=.=.
+.=..B.=.=.
+.=..=.=.=.
+.=..===.=.
+.=......=.
+.========.
+..^....^..

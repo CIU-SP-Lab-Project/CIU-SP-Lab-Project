@@ -1,0 +1,17 @@
+# build output
+build/
+*.obj
+*.o
+*.exe
+*.out
+*.pdb
+*.ilk
+
+# runtime data (save game + history are generated when the game runs)
+data/
+
+# editor / OS files
+.vscode/
+.vs/
+.DS_Store
+Thumbs.db

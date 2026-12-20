@@ -206,6 +206,21 @@ int wave_step_tick(GameState *state, int verbose);
 int wave_run_to_end(GameState *state, int verbose);
 void game_finalize_score(GameState *state);
 
+/* --- enemy.c (Member 2) --- */
+void enemy_stats(EnemyType type, Enemy *e);
+void rng_seed(GameState *state, unsigned int seed);
+unsigned int rng_next(GameState *state);
+int rng_range(GameState *state, int lo, int hi);          /* lo..hi, both included */
+int spawn_enemy_of_type(GameState *state, EnemyType type, int hp_pct);
+int spawn_scheduled_enemy(GameState *state);
+
+/* --- combat.c (Member 2) --- */
+Enemy *select_target(GameState *state, const Tower *t);
+void enemies_move(GameState *state);
+void towers_attack(GameState *state);
+void compact_inactive_enemies(GameState *state);
+void combat_step(GameState *state);
+
 /* --- storage.c --- */
 int storage_ensure_dirs(void);
 int storage_append_history(const GameState *state);
